@@ -125,3 +125,44 @@ Modify the `Gemfile` and add this line
 ## Putting it all together
 
 To start the environment run `docker-compose -f docker-compose-ext-solr.yml.no-init up -d`
+
+# Post start-up steps
+
+## DOI Integration
+
+### Gemfile
+For DOI integration firstly make sure the gem is installed (it should be there by default)
+
+`Gemfile`
+```
+gem 'hyrax-doi', git: 'https://github.com/samvera-labs/hyrax-doi.git', branch: 'main'
+```
+
+### Installation
+
+Run the install command
+`rails g hyrax:doi:install --datacite`
+
+### Attaching to Work Types
+`rails g hyrax:doi:add_to_work_type GenericWork --datacite`
+`rails g hyrax:doi:add_to_work_type Image --datacite`
+*note: make sure that you specify a real work type, otherwise it will return 0 and no value*
+
+This adds a line into the `app/model/<work_type>.rb` file looking like this:
+```
+  # Adds behaviors for hyrax-doi plugin.
+  include Hyrax::DOI::DOIBehavior
+
+```
+
+### Access to class methods
+
+*TODO: Getting error*
+```
+web_1            | ActionView::Template::Error (undefined method `doi_status_when_public' for #<GenericWork:0x00007f7415826528>):
+web_1            |     1: <%# TODO: determine these from actual DataCite data instead of the intention field stored in fedora %>
+web_1            |     2: <% disable_do_not_mint = @curation_concern.doi_status_when_public != nil %>
+web_1            |     3: <% disable_draft = @curation_concern.doi_status_when_public.in?(['registered','findable']) %>
+web_1            |     4: 
+web_1            |     5: <div>
+```
