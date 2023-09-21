@@ -155,8 +155,17 @@ This adds a line into the `app/model/<work_type>.rb` file looking like this:
 ```
   # Adds behaviors for hyrax-doi plugin.
   include Hyrax::DOI::DOIBehavior
-
+  include Hyrax::DOI::DataCiteDOIBehavior
 ```
+
+It also modifies the following files:
+```
+app/models/generic_work.rb
+app/forms/hyrax/generic_work_form.rb
+app/presenters/hyrax/generic_work_presenter.rb
+```
+
+*note: sometimes the --datacite switch doesn't work, and causes the below issues. You may have to manually add the includes to the above files.*
 
 ### Access to class methods
 
