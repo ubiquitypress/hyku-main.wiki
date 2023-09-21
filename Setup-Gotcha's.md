@@ -70,6 +70,9 @@ _**Note: At the moment it is not clear how the collection is supposed to be auto
 
 _**Note: For some reason the `solrcloud-upload-configset.sh` script is not capable of running inside docker as it wont pickup the correct environment variables**_
 
+_**Note: You can manually upload the configset to solr using the zkcli tool (located in the Solr package, NOT zookeeper).**_
+`/root/solr-9.3.0/server/scripts/cloud-scripts/zkcli.sh -zkhost XXX:2181 -cmd upconfig -confdir ../conf/ -confname hyku`
+
 ## SMTP Setup
 
 SMTP has not been designed to work at all in the development environment for Hyku5, so to enable it you will have to modify two files
