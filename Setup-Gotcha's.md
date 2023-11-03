@@ -178,3 +178,7 @@ web_1            |     3: <% disable_draft = @curation_concern.doi_status_when_p
 web_1            |     4: 
 web_1            |     5: <div>
 ```
+
+## Integration of Bulkrax::AdvancedSearch
+
+### Note: Following this PR works: https://github.com/scientist-softserv/adventist-dl/commit/02db13063585b9ea45b7d5813564a7507a96883c
