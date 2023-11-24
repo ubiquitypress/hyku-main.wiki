@@ -182,3 +182,26 @@ web_1            |     5: <div>
 ## Integration of Bulkrax::AdvancedSearch
 
 ### Note: Following this PR works: https://github.com/scientist-softserv/adventist-dl/commit/02db13063585b9ea45b7d5813564a7507a96883c
+
+## Issues starting docker-compose because puma not found
+
+What you will need to do is create a new docker-compose file called `docker-compose.bundle.yml` and fill it with below:
+
+```
+# Copy file to docker-compose.override.yml to override docker-compose.yml
+# Only use for local development
+version: '3.8'
+services:
+  # Uncomment to allow for the use of a ruby debugger (byebug, pry, etc) in Docker.
+  # See http://playbook-staging.notch8.com/en/devops/docker_debugger for more info.
+  base:
+    command: sh -l -c "bundle && bundle exec puma -v -b tcp://0.0.0.0:3000"
+  web:
+    command: sh -l -c "bundle && bundle exec puma -v -b tcp://0.0.0.0:3000"
+  worker:
+    command: sh -l -c "bundle && bundle exec sidekiq"
+```
+
+What you then do is run docker compose using this command:
+
+`docker-compose -f docker-compose.yml -f docker-compose.bundle.yml up`
